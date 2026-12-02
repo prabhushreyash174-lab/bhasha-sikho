@@ -2,12 +2,13 @@
 {
   "id": "./",
   "name": "Bhasha Sikho",
-  "short_name": "BhashaSikho",
+  "short_name": "Bhasha Sikho",
   "description": "Marathi, Hindi and English learning app",
   "lang": "hi",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#007bff",
   "icons": [
