@@ -1,77 +1,15 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2563eb">
-  <title>Bhasha Sikho</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand"><span class="brand-icon">अ</span><div><b>Bhasha Sikho</b><small>Learn a language, every day</small></div></div>
-    <div class="streak">🔥 <span id="streak">0</span></div>
-  </header>
-
-  <main class="container">
-    <section class="welcome">
-      <p class="eyebrow">नमस्ते • नमस्कार</p>
-      <h1>आज क्या सीखेंगे?</h1>
-      <p>अपनी भाषा चुनें और छोटे-छोटे पाठों से नई भाषा सीखें।</p>
-      <div class="selectors">
-        <label>समझाने की भाषा
-          <select id="baseLanguage">
-            <option value="hi">हिंदी</option><option value="mr">मराठी</option>
-          </select>
-        </label>
-        <label>सीखने की भाषा
-          <select id="targetLanguage"></select>
-        </label>
-      </div>
-    </section>
-
-    <section class="progress-card">
-      <div class="progress-heading"><b>आपकी प्रगति</b><span id="progressText">0% पूरा</span></div>
-      <div class="progress-track"><div id="progressBar"></div></div>
-      <small id="progressDetail">पहला पाठ शुरू करें।</small>
-    </section>
-
-    <section class="section-head"><div><p class="eyebrow">आपका लर्निंग प्लान</p><h2>सीखना शुरू करें</h2></div></section>
-    <section class="feature-grid">
-      <button class="feature active" data-tab="learn"><span>📚</span><b>पाठ</b><small>नए शब्द और वाक्य</small></button>
-      <button class="feature" data-tab="quiz"><span>🧠</span><b>क्विज़</b><small>सीखी हुई बात जांचें</small></button>
-      <button class="feature" data-tab="saved"><span>⭐</span><b>मेरे शब्द</b><small>पसंदीदा शब्द</small></button>
-      <button class="feature" data-tab="about"><span>🎯</span><b>कैसे सीखें</b><small>ऐप की जानकारी</small></button>
-    </section>
-
-    <section id="learnView" class="view">
-      <div class="section-head"><div><p class="eyebrow">LESSON 01</p><h2>रोज़मर्रा के शब्द</h2></div><span class="pill">Beginner</span></div>
-      <div id="lessonList" class="lesson-list"></div>
-    </section>
-    <section id="quizView" class="view hidden">
-      <div class="section-head"><div><p class="eyebrow">PRACTICE</p><h2>छोटा सा टेस्ट</h2></div></div>
-      <div id="quizArea" class="quiz-card"></div>
-    </section>
-    <section id="savedView" class="view hidden">
-      <div class="section-head"><div><p class="eyebrow">REVISION</p><h2>मेरे पसंदीदा शब्द</h2></div></div>
-      <div id="savedList" class="lesson-list"></div>
-    </section>
-    <section id="aboutView" class="view hidden">
-      <div class="about-card">
-        <h2>Bhasha Sikho कैसे इस्तेमाल करें?</h2>
-        <ol><li>हिंदी या मराठी में से समझाने की भाषा चुनें।</li><li>वह भाषा चुनें जिसे आप सीखना चाहते हैं।</li><li>शब्द का अर्थ पढ़ें और 🔊 दबाकर उच्चारण सुनें।</li><li>⭐ से शब्द सेव करें और क्विज़ देकर अभ्यास करें।</li></ol>
-        <p><b>नोट:</b> यह शुरुआती संस्करण है। इसमें दिए गए पाठ ऑफलाइन भी काम करते हैं। आवाज़ सुनने के लिए डिवाइस में Text-to-Speech उपलब्ध होना चाहिए।</p>
-      </div>
-    </section>
-  </main>
-  <nav class="bottom-nav">
-    <button class="nav-item selected" data-tab="learn">🏠<small>होम</small></button>
-    <button class="nav-item" data-tab="quiz">🧠<small>क्विज़</small></button>
-    <button class="nav-item" data-tab="saved">⭐<small>सेव</small></button>
-    <button class="nav-item" data-tab="about">ℹ️<small>जानकारी</small></button>
-  </nav>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2457d6"><title>Bhasha Sikho</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand">🌍 Bhasha Sikho</div><select id="uiLang"><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></header>
+<main>
+<section id="auth" class="panel"><h1>सीखना शुरू करें</h1><p>ईमेल से Login या नया Account बनाएँ।</p><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password (कम से कम 8 अक्षर)"><div class="actions"><button id="signup">Sign up</button><button class="secondary" id="login">Login</button></div><p id="authMsg" class="msg"></p></section>
+<section id="app" hidden>
+<div class="welcome panel"><div><h1 id="hello">नमस्ते!</h1><p>हर दिन थोड़ा सीखें, आगे बढ़ें।</p></div><button id="logout" class="secondary">Logout</button></div>
+<div class="panel"><h2>अपनी भाषा चुनें</h2><label>मैं सीखना चाहता/चाहती हूँ</label><select id="targetLang"></select><div id="course" class="course"></div></div>
+<div class="panel"><h2>आज का अभ्यास</h2><div id="phrase"></div><button id="speak">🔊 सुनें</button><button id="nextPhrase" class="secondary">अगला वाक्य</button></div>
+<div class="panel"><h2>Quiz</h2><div id="quiz"></div><button id="newQuiz">नया सवाल</button><p id="quizMsg" class="msg"></p></div>
+<div class="panel"><h2>मेरे Saved Words</h2><div class="actions"><input id="saveWord" placeholder="नया शब्द लिखें"><button id="saveBtn">Save</button></div><ul id="saved"></ul></div>
+<div class="panel premium"><h2>✨ Premium AI Teacher</h2><p>₹99 / महीना · Monthly AI Access · शुरुआती सीमा: 10 AI प्रश्न प्रतिदिन प्रति यूज़र।</p><p id="premiumStatus">Premium स्थिति जाँची जा रही है…</p><button id="subscribe">₹99 Monthly Premium लें</button><p class="small">भुगतान और Premium activation सर्वर पर verify होने के बाद ही होगा।</p><textarea id="aiQuestion" placeholder="AI Teacher से सवाल पूछें…"></textarea><button id="askAI">AI Teacher से पूछें</button><div id="aiAnswer" class="answer"></div></div>
+</section>
+</main><footer>© Bhasha Sikho · सीखें, बोलें, आगे बढ़ें</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script></body></html>
