@@ -1,15 +1,105 @@
+
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2457d6"><title>Bhasha Sikho</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="brand">🌍 Bhasha Sikho</div><select id="uiLang"><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></header>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2457d6">
+<title>Bhasha Sikho</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header>
+<div class="brand">🌍 Bhasha Sikho</div>
+<select id="uiLang">
+<option value="hi">हिंदी</option>
+<option value="mr">मराठी</option>
+</select>
+</header>
+
 <main>
-<section id="auth" class="panel"><h1>सीखना शुरू करें</h1><p>ईमेल से Login या नया Account बनाएँ।</p><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password (कम से कम 8 अक्षर)"><div class="actions"><button id="signup">Sign up</button><button class="secondary" id="login">Login</button></div><p id="authMsg" class="msg"></p></section>
-<section id="app" hidden>
-<div class="welcome panel"><div><h1 id="hello">नमस्ते!</h1><p>हर दिन थोड़ा सीखें, आगे बढ़ें।</p></div><button id="logout" class="secondary">Logout</button></div>
-<div class="panel"><h2>अपनी भाषा चुनें</h2><label>मैं सीखना चाहता/चाहती हूँ</label><select id="targetLang"></select><div id="course" class="course"></div></div>
-<div class="panel"><h2>आज का अभ्यास</h2><div id="phrase"></div><button id="speak">🔊 सुनें</button><button id="nextPhrase" class="secondary">अगला वाक्य</button></div>
-<div class="panel"><h2>Quiz</h2><div id="quiz"></div><button id="newQuiz">नया सवाल</button><p id="quizMsg" class="msg"></p></div>
-<div class="panel"><h2>मेरे Saved Words</h2><div class="actions"><input id="saveWord" placeholder="नया शब्द लिखें"><button id="saveBtn">Save</button></div><ul id="saved"></ul></div>
-<div class="panel premium"><h2>✨ Premium AI Teacher</h2><p>₹99 / महीना · Monthly AI Access · शुरुआती सीमा: 10 AI प्रश्न प्रतिदिन प्रति यूज़र।</p><p id="premiumStatus">Premium स्थिति जाँची जा रही है…</p><button id="subscribe">₹99 Monthly Premium लें</button><p class="small">भुगतान और Premium activation सर्वर पर verify होने के बाद ही होगा।</p><textarea id="aiQuestion" placeholder="AI Teacher से सवाल पूछें…"></textarea><button id="askAI">AI Teacher से पूछें</button><div id="aiAnswer" class="answer"></div></div>
+<section id="auth" class="panel">
+<h1>सीखना शुरू करें</h1>
+<p>ईमेल से Login या नया Account बनाएँ।</p>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password (कम से कम 8 अक्षर)">
+<div class="actions">
+<button id="signup">Sign up</button>
+<button class="secondary" id="login">Login</button>
+</div>
+<p id="authMsg" class="msg"></p>
 </section>
-</main><footer>© Bhasha Sikho · सीखें, बोलें, आगे बढ़ें</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script></body></html>
+
+<section id="app" hidden>
+<div class="welcome panel">
+<div>
+<h1 id="hello">नमस्ते!</h1>
+<p>हर दिन थोड़ा सीखें, आगे बढ़ें।</p>
+</div>
+<button id="logout" class="secondary">Logout</button>
+</div>
+
+<div class="panel">
+<h2>अपनी भाषा चुनें</h2>
+<label>मैं सीखना चाहता/चाहती हूँ</label>
+<select id="targetLang"></select>
+<div id="course" class="course"></div>
+</div>
+
+<div class="panel">
+<h2>आज का अभ्यास</h2>
+<div id="phrase"></div>
+<button id="speak">🔊 सुनें</button>
+<button id="nextPhrase" class="secondary">अगला वाक्य</button>
+</div>
+
+<div class="panel">
+<h2>Quiz</h2>
+<div id="quiz"></div>
+<button id="newQuiz">नया सवाल</button>
+<p id="quizMsg" class="msg"></p>
+</div>
+
+<div class="panel">
+<h2>मेरे Saved Words</h2>
+<div class="actions">
+<input id="saveWord" placeholder="नया शब्द लिखें">
+<button id="saveBtn">Save</button>
+</div>
+<ul id="saved"></ul>
+</div>
+
+<div class="panel premium">
+<h2>✨ Premium AI Teacher</h2>
+<p>₹99 / महीना · Monthly AI Access · शुरुआती सीमा: 10 AI प्रश्न प्रतिदिन प्रति यूज़र।</p>
+<p id="premiumStatus">Premium स्थिति जाँची जा रही है…</p>
+<button id="subscribe">₹99 Monthly Premium लें</button>
+<p class="small">भुगतान और Premium activation सर्वर पर verify होने के बाद ही होगा।</p>
+<textarea id="aiQuestion" placeholder="AI Teacher से सवाल पूछें…"></textarea>
+<button id="askAI">AI Teacher से पूछें</button>
+<div id="aiAnswer" class="answer"></div>
+</div>
+</section>
+</main>
+
+<footer>© Bhasha Sikho · सीखें, बोलें, आगे बढ़ें</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+<!-- Service Worker Registration -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Service Worker Registered"))
+      .catch(error => console.log("Service Worker Error:", error));
+  });
+}
+</script>
+
+</body>
+</html>
