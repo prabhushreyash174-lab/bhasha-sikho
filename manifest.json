@@ -1,0 +1,9 @@
+{
+  "name": "Bhasha Sikho",
+  "short_name": "Bhasha Sikho",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7ff",
+  "theme_color": "#2563eb",
+  "description": "हिंदी और मराठी में नई भाषाएं सीखें"
+}
